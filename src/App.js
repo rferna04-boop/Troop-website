@@ -515,6 +515,96 @@ export default function App() {
   // --- HISTORIAN CMS DATA ---
   const scoutTrailData = [
     {
+      id: '2026-11',
+      month: 'November',
+      year: '2026',
+      title: 'Troop 170 – November 2026: A Month of Achievement, Adventure & Scouting Spirit!',
+      byline: 'By Nicholas B., Troop Historian | Published December 2026',
+      milestones: ['Deer Lake Campout', 'Yveson – Eagle Scout', 'Merit Badges Wrapping Up', 'Tent Campers'],
+      heroImg: '/images/scout-corner/2026-11-yveson-eagle-group.jpg',
+      heroFallback: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80',
+      heroPosition: 'object-center',
+      intro: "November was another exciting and memorable month for Troop 170! As the fall season continued, our Scouts stayed busy learning new skills, enjoying the outdoors, and celebrating an incredible milestone. From wrapping up merit badge work to spending time together at Deer Lake, November was filled with opportunities to grow, learn, and make lasting memories.",
+      sections: [
+        {
+          heading: 'Merit Badges Coming to a Close',
+          paragraphs: [
+            "As the year winds down, Scouts are wrapping up their merit badge requirements and putting the finishing touches on the skills and knowledge they've been working hard to develop. Earning a merit badge takes dedication, patience, and perseverance, and we're proud of everyone who has put in the effort to reach their goals. Congratulations to all our Scouts completing their badges!"
+          ]
+        },
+        {
+          heading: 'Deer Lake Campout – Cabins, Camping & Fishing!',
+          paragraphs: [
+            "Our November campout at Deer Lake brought plenty of outdoor fun and a few memorable moments!",
+            {
+              before: "Most of our Scouts enjoyed the comforts of sleeping in a cabin, but we have to give a special shoutout to ",
+              bold: "Claire, Nicholas, and James",
+              after: ", who braved the November weather and chose to sleep in a tent! That's the kind of outdoor spirit we love to see in Troop 170!"
+            },
+            "There was also some fishing excitement during the weekend. A few of our Scouts headed out to try their luck, and their patience paid off when they actually caught a fish! Nothing beats the excitement of landing a catch while enjoying time outdoors with fellow Scouts.",
+            "Between the camping, fishing, and time spent together, Deer Lake gave everyone another opportunity to build friendships, practice outdoor skills, and make memories. A big thank-you to our adult leaders and volunteers who helped make the campout possible!"
+          ],
+          photos: [
+            {
+              src: '/images/scout-corner/2026-11-deer-lake-cabin.jpg',
+              alt: 'Scouts working together inside the Deer Lake cabin',
+              caption: 'Deer Lake Cabin — Scouts working through handbooks and camp life together',
+              position: 'object-center'
+            },
+            {
+              src: '/images/scout-corner/2026-11-deer-lake-camp.jpg',
+              alt: 'Scouts cooking breakfast outdoors at the Deer Lake campout',
+              caption: 'Deer Lake Campout — Cooking up a hot breakfast in the crisp November air',
+              position: 'object-top'
+            }
+          ]
+        },
+        {
+          heading: 'A Huge Congratulations to Yveson – Eagle Scout!',
+          paragraphs: [
+            {
+              before: "One of the biggest highlights of November was celebrating ",
+              bold: "Yveson",
+              after: " and his achievement of becoming an Eagle Scout!"
+            },
+            "Earning the rank of Eagle Scout is an extraordinary accomplishment and represents years of hard work, commitment, leadership, and dedication to the principles of Scouting. It takes perseverance and determination to reach this milestone, and Yveson's achievement is something our entire Troop 170 family can celebrate.",
+            "Congratulations, Yveson! We are incredibly proud of you and look forward to seeing all the great things you accomplish in the future. Welcome to the lifelong tradition of Eagle Scouts!"
+          ],
+          photos: [
+            {
+              src: '/images/scout-corner/2026-11-yveson-portrait.jpg',
+              alt: 'Eagle Scout Yveson in Troop 170 uniform',
+              caption: 'Congratulations to Eagle Scout Yveson!',
+              position: 'object-top'
+            },
+            {
+              src: '/images/scout-corner/2026-11-yveson-eagle-group.jpg',
+              alt: 'Yveson with Troop 170 adult leaders and Eagle Board of Review',
+              caption: 'Celebrating Yveson’s Eagle Scout milestone with Troop 170 leadership',
+              position: 'object-center'
+            }
+          ]
+        },
+        {
+          heading: 'Looking Ahead',
+          paragraphs: [
+            "As we head into December, Troop 170 looks forward to more opportunities for adventure, learning, service, and fellowship. Every meeting, merit badge, campout, and accomplishment helps our Scouts grow into confident leaders and responsible citizens.",
+            "A special thank-you to our Scouts, Scout families, adult leaders, and volunteers for making November another wonderful month for Troop 170."
+          ]
+        }
+      ],
+      closingMotto: 'Once a Scout, always a Scout!',
+      closingSignOff: 'Yours in Scouting,\nTroop 170',
+      summary: "November was another exciting and memorable month for Troop 170! From wrapping up merit badge work to camping and fishing at Deer Lake and celebrating Yveson earning the rank of Eagle Scout, November was filled with opportunities to grow, learn, and make lasting memories.",
+      quote: "Every meeting, merit badge, campout, and accomplishment helps our Scouts grow into confident leaders and responsible citizens. Once a Scout, always a Scout!",
+      scoutName: "Nicholas B.",
+      scoutRank: "Troop 170 Historian",
+      scoutImg: '/images/scout-corner/nicholas.jpg',
+      scoutFallback: 'https://images.unsplash.com/photo-1512641406448-6524e5e10bf1?auto=format&fit=crop&w=400&q=80',
+      gallery: [],
+      galleryFallbacks: []
+    },
+    {
       id: '2026-08',
       month: 'August',
       year: '2026',
@@ -957,7 +1047,7 @@ export default function App() {
           </div>
         )}
 
-        {/* --- SCOUT CORNER (AUGUST SPOTLIGHT + ACCORDION ARCHIVES) --- */}
+        {/* --- SCOUT CORNER (LATEST SPOTLIGHT + ACCORDION ARCHIVES) --- */}
         {currentPage === 'scoutCorner' && (
           <div className="bg-gray-50 pb-24 sm:pb-32 min-h-screen">
             <div className="relative pt-24 pb-24 sm:pt-32 sm:pb-32 px-4 sm:px-8 lg:px-12 overflow-hidden" style={{ backgroundColor: darkBg }}>
@@ -982,16 +1072,16 @@ export default function App() {
             <div className="max-w-5xl mx-auto px-4 sm:px-8 lg:px-12 relative -mt-6 sm:-mt-10 z-20">
               <div className="bg-white rounded-2xl p-6 sm:p-10 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.08)] mb-10 sm:mb-14 flex flex-col md:flex-row items-center gap-6 sm:gap-8 border border-gray-100 relative z-30">
                 <img 
-                  src="/images/scout-corner/sheldon.jpg" 
+                  src="/images/scout-corner/nicholas.jpg" 
                   onError={(e) => { e.target.onerror = null; e.target.src = 'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=400&q=80'; }} 
-                  alt="Sheldon H." 
-                  className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full object-cover shadow-lg border-4 border-gray-50 shrink-0" 
+                  alt="Nicholas B." 
+                  className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full object-cover object-top shadow-lg border-4 border-gray-50 shrink-0" 
                 />
                 <div className="text-center md:text-left">
-                  <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-gray-900 mb-1 sm:mb-2">Meet Sheldon H.</h3>
+                  <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-gray-900 mb-1 sm:mb-2">Meet Nicholas B.</h3>
                   <p className="text-[#1D3A6C] font-bold uppercase tracking-widest text-[11px] sm:text-xs mb-3">Troop 170 Historian</p>
                   <p className="text-gray-600 leading-relaxed font-serif text-base sm:text-lg">
-                    Tasked with preserving the legacy of Troop 170, Sheldon documents our monthly adventures, high-adventure treks, and service projects. The Scout Corner is his vision—a living digital archive of our journey, told by the scouts who live it.
+                    Tasked with preserving the legacy of Troop 170, Nicholas documents our monthly adventures, campouts, advancement milestones, and service projects. Through the Scout Corner, he carries forward our living digital archive—told by the scouts who live it.
                   </p>
                 </div>
               </div>
@@ -1003,12 +1093,12 @@ export default function App() {
                 </div>
 
                 <article className="bg-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.12)] rounded-2xl overflow-hidden border border-gray-100 group">
-                  <div className="relative h-64 sm:h-96 overflow-hidden">
+                  <div className="relative h-64 sm:h-[26rem] overflow-hidden">
                     <img 
                       src={featuredEntry.heroImg} 
                       onError={(e) => { e.target.onerror = null; e.target.src = featuredEntry.heroFallback; }}
-                      alt={`${featuredEntry.month} Adventure`} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      alt={featuredEntry.title || `${featuredEntry.month} Adventure`} 
+                      className={`w-full h-full object-cover ${featuredEntry.heroPosition || 'object-center'} group-hover:scale-105 transition-transform duration-700`}
                     />
                     <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl flex items-center space-x-2 shadow-md">
                       <Calendar size={14} className="text-[#BE1E2D]" />
@@ -1025,9 +1115,90 @@ export default function App() {
                       ))}
                     </div>
 
-                    <p className="text-gray-700 leading-relaxed mb-8 sm:mb-10 font-serif text-base sm:text-lg whitespace-pre-wrap first-letter:text-5xl sm:first-letter:text-6xl first-letter:font-black first-letter:text-[#1D3A6C] first-letter:mr-2 first-letter:float-left">
-                      {featuredEntry.summary}
-                    </p>
+                    {featuredEntry.title && (
+                      <div className="mb-6 sm:mb-8">
+                        <h3 className="text-2xl sm:text-4xl font-black tracking-tight text-gray-900 leading-tight mb-2">
+                          {featuredEntry.title}
+                        </h3>
+                        {featuredEntry.byline && (
+                          <p className="text-xs sm:text-sm italic font-medium text-[#1D3A6C]">
+                            {featuredEntry.byline}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {featuredEntry.sections?.length > 0 ? (
+                      <div className="space-y-8 sm:space-y-10 mb-8 sm:mb-10">
+                        {featuredEntry.intro && (
+                          <p className="text-gray-700 leading-relaxed font-serif text-base sm:text-lg first-letter:text-5xl sm:first-letter:text-6xl first-letter:font-black first-letter:text-[#1D3A6C] first-letter:mr-2 first-letter:float-left">
+                            {featuredEntry.intro}
+                          </p>
+                        )}
+
+                        {featuredEntry.sections.map((section, idx) => (
+                          <section key={idx} className="space-y-4">
+                            <h4 className="text-xl sm:text-2xl font-black tracking-tight text-[#1D3A6C] border-l-4 border-[#BE1E2D] pl-3.5">
+                              {section.heading}
+                            </h4>
+                            <div className="space-y-4">
+                              {section.paragraphs.map((para, pIdx) => (
+                                <p key={pIdx} className="text-gray-700 leading-relaxed font-serif text-base sm:text-lg">
+                                  {typeof para === 'string' ? (
+                                    para
+                                  ) : (
+                                    <>
+                                      {para.before}
+                                      <strong className="font-bold text-gray-900">{para.bold}</strong>
+                                      {para.after}
+                                    </>
+                                  )}
+                                </p>
+                              ))}
+                            </div>
+                            {section.photos?.length > 0 && (
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                {section.photos.map((photo, imgIdx) => (
+                                  <figure key={imgIdx} className="rounded-xl overflow-hidden shadow-sm border border-gray-200 bg-gray-50 flex flex-col">
+                                    <div className="h-80 sm:h-96 overflow-hidden bg-gray-100">
+                                      <img
+                                        src={photo.src}
+                                        alt={photo.alt}
+                                        className={`w-full h-full object-cover ${photo.position || 'object-center'} hover:scale-105 transition-transform duration-500`}
+                                      />
+                                    </div>
+                                    {photo.caption && (
+                                      <figcaption className="px-4 py-2.5 text-xs font-medium text-gray-600 bg-white border-t border-gray-100">
+                                        {photo.caption}
+                                      </figcaption>
+                                    )}
+                                  </figure>
+                                ))}
+                              </div>
+                            )}
+                          </section>
+                        ))}
+
+                        {(featuredEntry.closingMotto || featuredEntry.closingSignOff) && (
+                          <div className="pt-4 border-t border-gray-100 space-y-3 font-serif text-base sm:text-lg text-gray-800">
+                            {featuredEntry.closingMotto && (
+                              <p className="font-black text-[#1D3A6C] tracking-tight">
+                                {featuredEntry.closingMotto}
+                              </p>
+                            )}
+                            {featuredEntry.closingSignOff && (
+                              <p className="whitespace-pre-line font-semibold text-gray-700">
+                                {featuredEntry.closingSignOff}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-gray-700 leading-relaxed mb-8 sm:mb-10 font-serif text-base sm:text-lg whitespace-pre-wrap first-letter:text-5xl sm:first-letter:text-6xl first-letter:font-black first-letter:text-[#1D3A6C] first-letter:mr-2 first-letter:float-left">
+                        {featuredEntry.summary}
+                      </p>
+                    )}
 
                     <div className="bg-gray-50 rounded-2xl p-6 sm:p-8 relative border border-gray-200/80 mb-8 sm:mb-10">
                       <div className="absolute -top-4 -left-2 sm:-left-3 w-8 h-8 sm:w-10 sm:h-10 bg-[#BE1E2D] rounded-full flex items-center justify-center shadow-lg">
@@ -1041,7 +1212,7 @@ export default function App() {
                           src={featuredEntry.scoutImg} 
                           onError={(e) => { e.target.onerror = null; e.target.src = featuredEntry.scoutFallback; }}
                           alt={featuredEntry.scoutName} 
-                          className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
+                          className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover object-top border-2 border-white shadow-sm shrink-0"
                         />
                         <div>
                           <p className="font-black text-gray-900 text-xs sm:text-sm uppercase tracking-tight">{featuredEntry.scoutName}</p>
@@ -1133,15 +1304,56 @@ export default function App() {
                             <div className="relative h-48 sm:h-64 rounded-xl overflow-hidden mb-6 sm:mb-8 mt-4 border border-gray-100">
                               <img 
                                 src={entry.heroImg} 
-                                alt={`${entry.month} Adventure`}
+                                alt={entry.title || `${entry.month} Adventure`}
                                 onError={(e) => { e.target.onerror = null; e.target.src = entry.heroFallback; }}
-                                className="w-full h-full object-cover" 
+                                className={`w-full h-full object-cover ${entry.heroPosition || 'object-center'}`} 
                               />
                             </div>
 
-                            <p className="text-gray-700 leading-relaxed mb-6 sm:mb-8 font-serif text-sm sm:text-lg whitespace-pre-wrap">
-                              {entry.summary}
-                            </p>
+                            {entry.title && (
+                              <div className="mb-5">
+                                <h5 className="text-xl sm:text-2xl font-black tracking-tight text-gray-900 mb-1">{entry.title}</h5>
+                                {entry.byline && <p className="text-xs italic text-[#1D3A6C] font-medium">{entry.byline}</p>}
+                              </div>
+                            )}
+
+                            {entry.sections?.length > 0 ? (
+                              <div className="space-y-6 mb-6 sm:mb-8">
+                                {entry.intro && (
+                                  <p className="text-gray-700 leading-relaxed font-serif text-sm sm:text-lg">{entry.intro}</p>
+                                )}
+                                {entry.sections.map((section, sIdx) => (
+                                  <div key={sIdx} className="space-y-3">
+                                    <h6 className="text-base sm:text-xl font-black tracking-tight text-[#1D3A6C] border-l-4 border-[#BE1E2D] pl-3">
+                                      {section.heading}
+                                    </h6>
+                                    {section.paragraphs.map((para, pIdx) => (
+                                      <p key={pIdx} className="text-gray-700 leading-relaxed font-serif text-sm sm:text-lg">
+                                        {typeof para === 'string' ? para : (<>{para.before}<strong className="font-bold text-gray-900">{para.bold}</strong>{para.after}</>)}
+                                      </p>
+                                    ))}
+                                    {section.photos?.length > 0 && (
+                                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                        {section.photos.map((photo, imgIdx) => (
+                                          <figure key={imgIdx} className="rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
+                                            <div className="h-64 overflow-hidden">
+                                              <img src={photo.src} alt={photo.alt} className={`w-full h-full object-cover ${photo.position || 'object-center'}`} />
+                                            </div>
+                                            {photo.caption && (
+                                              <figcaption className="px-3 py-2 text-xs text-gray-600 bg-white border-t border-gray-100">{photo.caption}</figcaption>
+                                            )}
+                                          </figure>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <p className="text-gray-700 leading-relaxed mb-6 sm:mb-8 font-serif text-sm sm:text-lg whitespace-pre-wrap">
+                                {entry.summary}
+                              </p>
+                            )}
 
                             <div className="bg-gray-50 rounded-xl p-5 sm:p-6 relative border border-gray-200/80 mb-6">
                               <p className="text-gray-800 italic font-medium leading-relaxed mb-4 text-xs sm:text-base">
@@ -1152,7 +1364,7 @@ export default function App() {
                                   src={entry.scoutImg} 
                                   alt={entry.scoutName} 
                                   onError={(e) => { e.target.onerror = null; e.target.src = entry.scoutFallback; }}
-                                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-white shadow-sm shrink-0" 
+                                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover object-top border border-white shadow-sm shrink-0" 
                                 />
                                 <div>
                                   <p className="font-black text-gray-900 text-xs uppercase tracking-tight">{entry.scoutName}</p>
