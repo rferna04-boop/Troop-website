@@ -180,6 +180,29 @@ const DEFAULT_ORGS = [
   },
 ];
 
+const FEATURED_HOST_PARTNERS = [
+  {
+    matchKey: 'stop & shop',
+    Organization_Name: 'Stop & Shop (Farmington / Unionville)',
+    Category: 'Host Store Partner',
+    Role_or_Coverage: 'Hosting storefront donation tables & solicitation (Feb 6, 13 & 20)',
+    Website_or_Note: '1799 Farmington Ave, Unionville, CT 06085',
+    logoSrc: '/images/food-drive/stop-and-shop.png',
+    logoAlt: 'Stop & Shop logo',
+    logoBoxClass: 'bg-white border border-gray-200 px-3 py-2',
+  },
+  {
+    matchKey: 'highland park market',
+    Organization_Name: 'Highland Park Market (Farmington)',
+    Category: 'Host Store Partner',
+    Role_or_Coverage: 'Hosting storefront donation tables & solicitation (Feb 6, 13 & 20)',
+    Website_or_Note: '204 Main St, Farmington, CT 06032',
+    logoSrc: '/images/food-drive/highland-park-market.jpg',
+    logoAlt: 'Highland Park Market logo',
+    logoBoxClass: 'bg-black border border-gray-800 px-2 py-1.5',
+  },
+];
+
 const normalizeDateKey = (raw) => {
   if (!raw) return '';
   const str = String(raw).trim();
@@ -615,11 +638,30 @@ export default function FoodDrive() {
     return { totalSpots, filledSpots, openShifts, totalShifts: shifts.length };
   }, [shifts]);
 
-  // Participating Partners split into Scouting Units vs Community Orgs
-  const { scoutingUnits, communityOrgs } = useMemo(() => {
+  // Participating Partners split into Scouting Units vs Community Orgs (merging confirmed host store partners)
+  const { allParticipatingOrgs, scoutingUnits, communityOrgs } = useMemo(() => {
+    const matchedFeatured = new Set();
+    const enrichedLive = orgs.map((org) => {
+      const lowerName = String(org.Organization_Name || '').toLowerCase();
+      const matched = FEATURED_HOST_PARTNERS.find((fp) => lowerName.includes(fp.matchKey));
+      if (matched) {
+        matchedFeatured.add(matched.matchKey);
+        return {
+          ...org,
+          logoSrc: matched.logoSrc,
+          logoAlt: matched.logoAlt,
+          logoBoxClass: matched.logoBoxClass,
+        };
+      }
+      return org;
+    });
+
+    const missingFeatured = FEATURED_HOST_PARTNERS.filter((fp) => !matchedFeatured.has(fp.matchKey));
+    const combined = [...enrichedLive, ...missingFeatured];
+
     const scoutList = [];
     const otherList = [];
-    orgs.forEach((org) => {
+    combined.forEach((org) => {
       const cat = String(org.Category || '').toLowerCase();
       if (cat.includes('scout')) {
         scoutList.push(org);
@@ -627,7 +669,11 @@ export default function FoodDrive() {
         otherList.push(org);
       }
     });
-    return { scoutingUnits: scoutList, communityOrgs: otherList };
+    return {
+      allParticipatingOrgs: combined,
+      scoutingUnits: scoutList,
+      communityOrgs: otherList,
+    };
   }, [orgs]);
 
   const getRoleBadgeClasses = (role) => {
@@ -806,7 +852,7 @@ export default function FoodDrive() {
           </div>
           <div className="border-l-4 border-emerald-600 pl-4">
             <div className="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight">
-              {orgs.length}
+              {allParticipatingOrgs.length}
             </div>
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-gray-500 mt-1">
               Participating Groups
@@ -1506,37 +1552,50 @@ export default function FoodDrive() {
                 {communityOrgs.map((org, idx) => (
                   <li
                     key={`${org.Organization_Name}-${idx}`}
-                    className="p-4 bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    className="p-4 bg-gray-50 border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-black text-gray-900 text-sm sm:text-base">
-                          {org.Organization_Name}
-                        </span>
-                        {org.Category && (
-                          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 bg-red-100 text-[#BE1E2D]">
-                            {org.Category}
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
+                      {org.logoSrc && (
+                        <div className={`w-36 h-16 flex items-center justify-center shrink-0 ${org.logoBoxClass || 'bg-white border border-gray-200 p-2'}`}>
+                          <img
+                            src={org.logoSrc}
+                            alt={org.logoAlt || org.Organization_Name}
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-black text-gray-900 text-sm sm:text-base">
+                            {org.Organization_Name}
                           </span>
+                          {org.Category && (
+                            <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 bg-red-100 text-[#BE1E2D]">
+                              {org.Category}
+                            </span>
+                          )}
+                        </div>
+                        {org.Role_or_Coverage && (
+                          <div className="text-xs text-gray-600 mt-1">{org.Role_or_Coverage}</div>
+                        )}
+                        {org.Website_or_Note && !isSafeHttpUrl(org.Website_or_Note) && (
+                          <div className="text-[11px] text-gray-500 mt-1 flex items-center space-x-1">
+                            <MapPin size={11} className="text-[#BE1E2D] shrink-0" />
+                            <span>{org.Website_or_Note}</span>
+                          </div>
                         )}
                       </div>
-                      {org.Role_or_Coverage && (
-                        <div className="text-xs text-gray-600 mt-0.5">{org.Role_or_Coverage}</div>
-                      )}
                     </div>
-                    {org.Website_or_Note && (
-                      isSafeHttpUrl(org.Website_or_Note) ? (
-                        <a
-                          href={org.Website_or_Note}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center space-x-1 text-xs font-black uppercase tracking-wider text-[#1D3A6C] hover:text-[#BE1E2D] shrink-0"
-                        >
-                          <span>Visit Site</span>
-                          <ExternalLink size={12} />
-                        </a>
-                      ) : (
-                        <span className="text-xs text-gray-500 italic">{org.Website_or_Note}</span>
-                      )
+                    {org.Website_or_Note && isSafeHttpUrl(org.Website_or_Note) && (
+                      <a
+                        href={org.Website_or_Note}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center space-x-1 text-xs font-black uppercase tracking-wider text-[#1D3A6C] hover:text-[#BE1E2D] shrink-0"
+                      >
+                        <span>Visit Site</span>
+                        <ExternalLink size={12} />
+                      </a>
                     )}
                   </li>
                 ))}
