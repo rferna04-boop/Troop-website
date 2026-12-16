@@ -57,6 +57,14 @@ const SUBMISSION_TYPES = [
   },
 ];
 
+const PARTNER_CATEGORIES = [
+  'Community / Civic Organization',
+  'Local Business / Sponsor',
+  'First Responders / Town & State Officials',
+  'Scouting Group',
+  'Faith / School / Youth Group',
+];
+
 const buildDefaultShifts = () => {
   const shifts = [];
   let counter = 1;
@@ -295,6 +303,21 @@ export default function FoodDrive() {
     timeWindow: '',
     routeScope: ROUTE_SCOPES[2],
     notes: '',
+    publicAck: true,
+  });
+
+  // Partner wall sign-up form state
+  const [partnerSubmitting, setPartnerSubmitting] = useState(false);
+  const [partnerSuccess, setPartnerSuccess] = useState(false);
+  const [partnerError, setPartnerError] = useState('');
+  const [partnerForm, setPartnerForm] = useState({
+    organization: '',
+    category: PARTNER_CATEGORIES[0],
+    roleOrCoverage: '',
+    contactName: '',
+    email: '',
+    phone: '',
+    websiteOrNote: '',
     publicAck: true,
   });
 
@@ -598,6 +621,55 @@ export default function FoodDrive() {
       setTransportError('Unable to submit your vehicle offer right now. Please try again or email mattolshefski@gmail.com.');
     } finally {
       setTransportSubmitting(false);
+    }
+  };
+
+  const handlePartnerSubmit = async (e) => {
+    e.preventDefault();
+    if (partnerSubmitting) return;
+
+    const payload = {
+      type: 'partner',
+      organization: partnerForm.organization.trim(),
+      category: partnerForm.category,
+      roleOrCoverage: partnerForm.roleOrCoverage.trim(),
+      contactName: partnerForm.contactName.trim(),
+      email: partnerForm.email.trim(),
+      phone: partnerForm.phone.trim(),
+      websiteOrNote: partnerForm.websiteOrNote.trim(),
+      publicAck: Boolean(partnerForm.publicAck),
+    };
+
+    setPartnerSubmitting(true);
+    setPartnerError('');
+
+    try {
+      await fetch(FOOD_DRIVE_API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        cache: 'no-cache',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      });
+
+      setPartnerSuccess(true);
+      setPartnerForm({
+        organization: '',
+        category: PARTNER_CATEGORIES[0],
+        roleOrCoverage: '',
+        contactName: '',
+        email: '',
+        phone: '',
+        websiteOrNote: '',
+        publicAck: true,
+      });
+      setTimeout(() => {
+        fetchLiveData(true);
+      }, 2000);
+    } catch {
+      setPartnerError('Unable to submit your partner sign-up right now. Please try again or email mattolshefski@gmail.com.');
+    } finally {
+      setPartnerSubmitting(false);
     }
   };
 
@@ -1601,6 +1673,231 @@ export default function FoodDrive() {
                 ))}
               </ul>
             )}
+          </div>
+        </div>
+
+        {/* BECOME A PARTICIPATING PARTNER SIGN-UP FORM */}
+        <div id="partner-signup" className="mt-10 bg-white border-t-4 border-[#1D3A6C] shadow-xl p-6 sm:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4 space-y-4">
+              <div className="inline-flex items-center space-x-2 bg-red-50 border border-red-200 px-3 py-1 text-[#BE1E2D]">
+                <Heart size={13} />
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Join the Coalition</span>
+              </div>
+              <h3 id="partner-form-heading" className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-gray-900 leading-tight">
+                Become a Participating Partner
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Local businesses, civic clubs, faith communities, schools, Scout units, first responders, and sponsors can register below to join the <strong>Share the Love</strong> drive—whether you are hosting a collection bin, co-promoting, sponsoring supplies, or fielding volunteers.
+              </p>
+              <div className="bg-gray-50 border border-gray-200 p-4 text-xs text-gray-600 space-y-1">
+                <p className="font-black uppercase tracking-wider text-gray-900 text-[10px]">
+                  How Partner Recognition Works
+                </p>
+                <p>
+                  Submissions go directly to our Troop 170 organizer spreadsheet. Once confirmed, approved partners are featured right above on the Participating Partners Wall.
+                </p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              {partnerSuccess && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="mb-6 bg-emerald-50 border-l-4 border-emerald-600 p-4 flex items-start space-x-3"
+                >
+                  <CheckCircle size={20} className="text-emerald-600 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-black uppercase tracking-wider text-emerald-950">
+                      Partner Sign-Up Submitted — Thank You!
+                    </p>
+                    <p className="text-xs text-emerald-800 mt-1">
+                      We&apos;ve recorded your organization in our Food Drive partner sheet. Matt Olshefski or a Troop 170 coordinator will follow up shortly, and approved partners will appear on the wall above.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {partnerError && (
+                <div
+                  role="alert"
+                  aria-live="assertive"
+                  className="mb-6 bg-red-50 border-l-4 border-[#BE1E2D] p-4 text-xs font-bold text-red-900"
+                >
+                  {partnerError}
+                </div>
+              )}
+
+              <form
+                onSubmit={handlePartnerSubmit}
+                aria-labelledby="partner-form-heading"
+                className="space-y-5"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="pt-org" className="block text-[11px] font-black uppercase tracking-widest text-gray-700 mb-1.5">
+                      Organization / Business Name <span aria-hidden="true" className="text-[#BE1E2D]">*</span>
+                    </label>
+                    <input
+                      id="pt-org"
+                      name="organization"
+                      type="text"
+                      required
+                      autoComplete="organization"
+                      value={partnerForm.organization}
+                      onChange={(e) => setPartnerForm((prev) => ({ ...prev, organization: e.target.value }))}
+                      placeholder="e.g. Farmington Rotary, Local Business, Pack / Troop"
+                      className="w-full px-3.5 py-3 bg-gray-50 border border-gray-300 text-base sm:text-sm font-medium text-gray-900 focus:border-[#1D3A6C] focus-visible:outline-2 focus-visible:outline-[#1D3A6C]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="pt-role" className="block text-[11px] font-black uppercase tracking-widest text-gray-700 mb-1.5">
+                      How Would You Like to Participate? <span aria-hidden="true" className="text-[#BE1E2D]">*</span>
+                    </label>
+                    <input
+                      id="pt-role"
+                      name="roleOrCoverage"
+                      type="text"
+                      required
+                      value={partnerForm.roleOrCoverage}
+                      onChange={(e) => setPartnerForm((prev) => ({ ...prev, roleOrCoverage: e.target.value }))}
+                      placeholder="e.g. Storefront table, collection bin, food sponsor, volunteers"
+                      className="w-full px-3.5 py-3 bg-gray-50 border border-gray-300 text-base sm:text-sm font-medium text-gray-900 focus:border-[#1D3A6C] focus-visible:outline-2 focus-visible:outline-[#1D3A6C]"
+                    />
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend className="text-[11px] font-black uppercase tracking-widest text-gray-700 mb-2">
+                    Partner Category <span aria-hidden="true" className="text-[#BE1E2D]">*</span>
+                  </legend>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    {PARTNER_CATEGORIES.map((cat) => {
+                      const id = `pt-cat-${cat.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`;
+                      const checked = partnerForm.category === cat;
+                      return (
+                        <label
+                          key={cat}
+                          htmlFor={id}
+                          className={`flex items-center space-x-2.5 p-3 border cursor-pointer transition-colors ${
+                            checked
+                              ? 'bg-blue-50 border-[#1D3A6C] text-[#1D3A6C]'
+                              : 'bg-gray-50 border-gray-300 text-gray-800 hover:border-gray-400'
+                          }`}
+                        >
+                          <input
+                            id={id}
+                            type="radio"
+                            name="partnerCategory"
+                            value={cat}
+                            checked={checked}
+                            onChange={(e) => setPartnerForm((prev) => ({ ...prev, category: e.target.value }))}
+                            className="w-4 h-4 accent-[#1D3A6C] shrink-0"
+                          />
+                          <span className="text-xs font-bold leading-snug">{cat}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label htmlFor="pt-name" className="block text-[11px] font-black uppercase tracking-widest text-gray-700 mb-1.5">
+                      Primary Contact Name <span aria-hidden="true" className="text-[#BE1E2D]">*</span>
+                    </label>
+                    <input
+                      id="pt-name"
+                      name="contactName"
+                      type="text"
+                      required
+                      autoComplete="name"
+                      value={partnerForm.contactName}
+                      onChange={(e) => setPartnerForm((prev) => ({ ...prev, contactName: e.target.value }))}
+                      placeholder="Full name"
+                      className="w-full px-3.5 py-3 bg-gray-50 border border-gray-300 text-base sm:text-sm font-medium text-gray-900 focus:border-[#1D3A6C] focus-visible:outline-2 focus-visible:outline-[#1D3A6C]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="pt-email" className="block text-[11px] font-black uppercase tracking-widest text-gray-700 mb-1.5">
+                      Email <span aria-hidden="true" className="text-[#BE1E2D]">*</span>
+                    </label>
+                    <input
+                      id="pt-email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      value={partnerForm.email}
+                      onChange={(e) => setPartnerForm((prev) => ({ ...prev, email: e.target.value }))}
+                      placeholder="you@example.com"
+                      className="w-full px-3.5 py-3 bg-gray-50 border border-gray-300 text-base sm:text-sm font-medium text-gray-900 focus:border-[#1D3A6C] focus-visible:outline-2 focus-visible:outline-[#1D3A6C]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="pt-phone" className="block text-[11px] font-black uppercase tracking-widest text-gray-700 mb-1.5">
+                      Phone <span aria-hidden="true" className="text-[#BE1E2D]">*</span>
+                    </label>
+                    <input
+                      id="pt-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      inputMode="tel"
+                      value={partnerForm.phone}
+                      onChange={(e) => setPartnerForm((prev) => ({ ...prev, phone: e.target.value }))}
+                      placeholder="(860) 555-0199"
+                      className="w-full px-3.5 py-3 bg-gray-50 border border-gray-300 text-base sm:text-sm font-medium text-gray-900 focus:border-[#1D3A6C] focus-visible:outline-2 focus-visible:outline-[#1D3A6C]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="pt-web" className="block text-[11px] font-black uppercase tracking-widest text-gray-700 mb-1.5">
+                    Website URL or Brief Note (Optional)
+                  </label>
+                  <input
+                    id="pt-web"
+                    name="websiteOrNote"
+                    type="text"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    value={partnerForm.websiteOrNote}
+                    onChange={(e) => setPartnerForm((prev) => ({ ...prev, websiteOrNote: e.target.value }))}
+                    placeholder="https://yourorganization.org or a short note about your support"
+                    className="w-full px-3.5 py-3 bg-gray-50 border border-gray-300 text-base sm:text-sm font-medium text-gray-900 focus:border-[#1D3A6C] focus-visible:outline-2 focus-visible:outline-[#1D3A6C]"
+                  />
+                </div>
+
+                <label htmlFor="pt-ack" className="flex items-start space-x-3 cursor-pointer">
+                  <input
+                    id="pt-ack"
+                    name="publicAck"
+                    type="checkbox"
+                    checked={partnerForm.publicAck}
+                    onChange={(e) => setPartnerForm((prev) => ({ ...prev, publicAck: e.target.checked }))}
+                    className="w-4 h-4 mt-0.5 accent-[#1D3A6C] shrink-0"
+                  />
+                  <span className="text-xs text-gray-700 leading-relaxed">
+                    Display our organization on the Participating Partners Wall once approved by Troop 170.
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={partnerSubmitting}
+                  className="w-full sm:w-auto px-8 py-4 bg-[#1D3A6C] hover:bg-[#BE1E2D] disabled:opacity-60 text-white font-black text-xs uppercase tracking-[0.2em] transition-colors shadow-lg inline-flex items-center justify-center space-x-2"
+                >
+                  <Send size={15} />
+                  <span>{partnerSubmitting ? 'Submitting Partner Sign-Up...' : 'Register as a Participating Partner'}</span>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
