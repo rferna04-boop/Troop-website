@@ -12,6 +12,7 @@ import {
 
 import ScoutDispatch from './pages/ScoutDispatch';
 import WreathDistribution from './pages/WreathDistribution';
+import FoodDrive from './pages/FoodDrive';
 
 // Route component for standalone paths
 function Route({ path, element }) {
@@ -26,8 +27,10 @@ const GAS_API_URL = "https://script.google.com/macros/s/AKfycbz7tNBzEsbBF3DoKrmI
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(() => {
-    if (typeof window !== 'undefined' && window.location.pathname === '/sff-dispatch') {
-      return 'sff-dispatch';
+    if (typeof window !== 'undefined') {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (path === '/sff-dispatch') return 'sff-dispatch';
+      if (path === '/food-drive') return 'food-drive';
     }
     return 'home';
   });
@@ -37,10 +40,15 @@ export default function App() {
   // Synchronize route changes for standalone paths
   useEffect(() => {
     const handlePopState = () => {
-      if (window.location.pathname === '/sff-dispatch') {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (path === '/sff-dispatch') {
         setCurrentPage('sff-dispatch');
+      } else if (path === '/food-drive') {
+        setCurrentPage('food-drive');
       } else if (currentPage === 'sff-dispatch') {
         setCurrentPage('portal');
+      } else if (currentPage === 'food-drive') {
+        setCurrentPage('home');
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -199,8 +207,20 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (typeof window !== 'undefined' && window.location.pathname === '/sff-dispatch') {
-      window.history.pushState(null, '', '/');
+    if (pageId === 'food-drive') {
+      if (typeof window !== 'undefined') {
+        window.history.pushState(null, '', '/food-drive');
+      }
+      setCurrentPage('food-drive');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+      if (cleanPath === '/sff-dispatch' || cleanPath === '/food-drive') {
+        window.history.pushState(null, '', '/');
+      }
     }
     setCurrentPage(pageId);
     setMobileMenuOpen(false);
@@ -835,6 +855,7 @@ export default function App() {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'scoutCorner', label: 'Scout Corner' },
+    { id: 'food-drive', label: 'Food Drive' },
     { id: 'join', label: 'Join' }
   ];
 
@@ -2469,6 +2490,11 @@ export default function App() {
                ))}
             </div>
           </div>
+        )}
+
+        {/* --- COMMUNITY FOOD DRIVE (/food-drive) --- */}
+        {currentPage === 'food-drive' && (
+          <FoodDrive />
         )}
 
       </main>
